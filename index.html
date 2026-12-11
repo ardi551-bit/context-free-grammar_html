@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context-Free Grammar (CFG)</title>
+<style>
+:root{--ink:#20233a;--muted:#62677d;--bg:#f6f5ff;--card:#fff;--primary:#6557d9;--secondary:#e9e6ff;--accent:#ffb86b;--line:#e8e6f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{padding:58px 8vw 52px;background:linear-gradient(125deg,#302a75,#6557d9 60%,#9b8cf3);color:white;position:relative;overflow:hidden}
+header:after{content:"CFG";position:absolute;right:7%;top:0;font-size:clamp(100px,20vw,230px);font-weight:900;opacity:.09;line-height:1}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}nav a{color:white;text-decoration:none;border:1px solid #ffffff66;padding:7px 13px;border-radius:30px;font-size:.9rem}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:700;opacity:.8}h1{font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.1;margin:12px 0}header p{max-width:680px;color:#eeedff;font-size:1.08rem}
+main{max-width:1080px;margin:0 auto;padding:35px 22px 70px}.section{margin:30px 0 44px}.section h2{font-size:1.8rem;margin:0 0 12px}.lead{color:var(--muted);max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px #34306b0b}.card h3{margin:0 0 8px;color:var(--primary)}.number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--secondary);color:var(--primary);font-weight:800;margin-bottom:9px}
+.callout{background:#fff7ed;border-left:5px solid var(--accent);padding:17px 20px;border-radius:12px;margin:18px 0}.formula{background:#242342;color:#fff;padding:17px 20px;border-radius:13px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:14px 0}.tag{display:inline-block;background:var(--secondary);color:#5144bc;border-radius:30px;padding:3px 10px;font-size:.82rem;font-weight:700}
+table{border-collapse:collapse;width:100%;background:white;border-radius:14px;overflow:hidden;margin:16px 0}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{background:#eceaff;color:#39316f}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+a.button{display:inline-block;background:white;color:#5144bc;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:30px;margin-top:12px}
+.identity{display:inline-flex;gap:10px;flex-wrap:wrap;align-items:center;background:#ffffff1f;border:1px solid #ffffff4d;padding:8px 15px;border-radius:30px;font-size:.92rem;font-weight:600;margin:6px 0 8px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#18162e;margin-top:12px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.video-link{color:var(--primary);font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--secondary);padding:6px 13px;border-radius:30px}
+.video-link:hover{background:#dcd6ff}
+@media(max-width:600px){header{padding:38px 22px}main{padding:25px 16px}.section h2{font-size:1.5rem}table{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="#pengertian">Pengertian</a><a href="#alasan">Mengapa?</a><a href="#cara">Cara kerja</a><a href="#mesin">Mesin logis</a><a href="#contoh">Contoh</a><a href="#video">Video</a><a href="pemanfaatan-teori-bahasa.html">Web 2 →</a></nav>
+  <div class="kicker">Teori Bahasa Formal & Automata</div>
+  <h1>Context-Free<br>Grammar (CFG)</h1>
+  <p>Memahami tata bahasa formal yang digunakan untuk membentuk struktur kalimat dan ekspresi, terutama dalam bahasa pemrograman.</p>
+  <div class="identity"><span>Nama: Muh.muhardi</span><span>•</span><span>NIM: D121251082</span></div><br>
+  <a class="button" href="#pengertian">Mulai belajar ↓</a>
+</header>
+<main>
+<section class="section" id="pengertian">
+<h2>1. What — Apa itu CFG?</h2>
+<p class="lead"><b>Context-Free Grammar (CFG)</b> atau tata bahasa bebas konteks adalah kumpulan aturan produksi untuk membentuk sebuah bahasa formal. Disebut “bebas konteks” karena sebuah nonterminal dapat diganti berdasarkan aturan produksinya tanpa bergantung pada simbol di sekitarnya.</p>
+<div class="grid">
+ <article class="card"><div class="number">1</div><h3>Terminal</h3><p>Simbol akhir yang muncul pada hasil bahasa, misalnya <code>a</code>, <code>b</code>, angka, atau tanda kurung.</p></article>
+ <article class="card"><div class="number">2</div><h3>Nonterminal</h3><p>Simbol bantu yang mewakili pola atau bagian struktur, misalnya <code>S</code> atau <code>Expr</code>.</p></article>
+ <article class="card"><div class="number">3</div><h3>Aturan produksi</h3><p>Aturan yang menjelaskan bagaimana nonterminal dapat diganti, misalnya <code>S → aSb</code>.</p></article>
+ <article class="card"><div class="number">4</div><h3>Simbol awal</h3><p>Simbol nonterminal tempat proses pembentukan string dimulai, biasanya ditulis <code>S</code>.</p></article>
+</div>
+<div class="callout"><b>Inti CFG:</b> sisi kiri setiap aturan produksi terdiri dari tepat satu nonterminal. Bentuk umumnya adalah <code>A → α</code>, dengan A nonterminal dan α berupa rangkaian terminal dan/atau nonterminal.</div>
+</section>
+<section class="section" id="alasan">
+<h2>2. Why — Mengapa CFG digunakan?</h2>
+<div class="grid">
+ <article class="card"><h3>Struktur bahasa</h3><p>CFG dapat menggambarkan susunan yang bertingkat, seperti frasa dalam bahasa dan ekspresi matematika.</p></article>
+ <article class="card"><h3>Bahasa pemrograman</h3><p>CFG membantu mendefinisikan sintaks kode, misalnya susunan operasi, tanda kurung, dan pernyataan.</p></article>
+ <article class="card"><h3>Memeriksa sintaks</h3><p>Parser menggunakan aturan grammar untuk memeriksa apakah urutan token mengikuti struktur yang diperbolehkan.</p></article>
+</div>
+</section>
+<section class="section" id="cara">
+<h2>3. How — Bagaimana aturan produksi bekerja?</h2>
+<p class="lead">Pembentukan string dilakukan dengan memulai dari simbol awal, lalu mengganti nonterminal menggunakan aturan produksi sampai tidak ada nonterminal yang tersisa.</p>
+<div class="formula">S → aSb<br>S → ε</div>
+<p>Grammar di atas menghasilkan string dengan jumlah huruf <code>a</code> dan <code>b</code> yang sama, dengan semua <code>a</code> berada sebelum <code>b</code>.</p>
+<div class="card">
+<h3>Contoh proses derivasi untuk “aabb”</h3>
+<div class="formula">S ⇒ aSb ⇒ aaSbb ⇒ aabb</div>
+<p>Penjelasan:</p><ol><li>Mulai dari simbol awal <code>S</code>.</li><li>Gunakan aturan <code>S → aSb</code> dua kali.</li><li>Ganti <code>S</code> yang tersisa dengan <code>ε</code> (string kosong).</li><li>Hasil akhirnya adalah <code>aabb</code>.</li></ol>
+</div>
+<div class="callout"><b>Catatan:</b> <code>ε</code> berarti string kosong, bukan karakter yang dicetak.</div>
+</section>
+<section class="section" id="mesin">
+<h2>4. Mesin logis — Apa dan bagaimana mengenalinya?</h2>
+<p class="lead">Mesin komputasi yang secara umum digunakan untuk mengenali bahasa bebas konteks adalah <b>Pushdown Automaton (PDA)</b>, yaitu automata yang memiliki state dan memori tambahan berupa stack (tumpukan).</p>
+<div class="grid">
+ <article class="card"><h3>Finite Automaton</h3><p>Memiliki state, tetapi tidak memiliki stack. Secara umum mengenali bahasa regular.</p><span class="tag">Bahasa regular</span></article>
+ <article class="card"><h3>Pushdown Automaton</h3><p>Memiliki stack untuk menyimpan informasi sementara. Stack membantu menangani struktur bertingkat seperti tanda kurung berpasangan.</p><span class="tag">Bahasa context-free</span></article>
+</div>
+<p><b>Gambaran cara kerja PDA:</b></p>
+<ol><li>Membaca input satu simbol demi satu simbol.</li><li>Mengubah state sesuai aturan transisi.</li><li>Menambah, melihat, atau menghapus simbol pada stack sesuai aturan.</li><li>Input diterima jika memenuhi kondisi penerimaan yang ditentukan mesin.</li></ol>
+<div class="callout">Contoh intuitif: saat membaca tanda kurung buka <code>(</code>, mesin dapat menyimpan penanda di stack. Saat membaca tanda kurung tutup <code>)</code>, mesin mencocokkannya dengan penanda tersebut.</div>
+</section>
+<section class="section" id="contoh">
+<h2>5. Examples — Contoh CFG</h2>
+<table><thead><tr><th>Tujuan</th><th>Aturan produksi</th><th>Contoh hasil</th></tr></thead><tbody>
+<tr><td>String aⁿbⁿ</td><td><code>S → aSb | ε</code></td><td><code>ab</code>, <code>aabb</code>, <code>aaabbb</code></td></tr>
+<tr><td>Jumlah a atau b bebas</td><td><code>S → aS | bS | ε</code></td><td><code>a</code>, <code>ba</code>, <code>abba</code></td></tr>
+<tr><td>Ekspresi sederhana</td><td><code>E → E + T | T</code><br><code>T → id</code></td><td><code>id</code>, <code>id + id</code></td></tr>
+</tbody></table>
+<p class="lead">Kesimpulannya, CFG menjelaskan cara membentuk struktur bahasa melalui aturan produksi. PDA menjadi model mesin yang dapat mengenali bahasa context-free.</p>
+</section>
+<section class="section" id="video">
+<h2>6. Video — Penjelasan Context-Free Grammar</h2>
+<p class="lead">Tonton video penjelasan materi berikut langsung dari halaman web ini.</p>
+<div class="card">
+ <div class="video-wrap">
+  <iframe src="https://drive.google.com/file/d/1VWb59ZYvC7eL7byYjAYeRTD0mJ6AxDgu/preview" title="Video Penjelasan Context-Free Grammar" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+ </div>
+ <div class="video-meta">
+  <span>Klik tombol putar pada video di atas untuk menonton.</span>
+  <a class="video-link" href="https://drive.google.com/file/d/1VWb59ZYvC7eL7byYjAYeRTD0mJ6AxDgu/view?usp=sharing" target="_blank" rel="noopener noreferrer">Buka di Google Drive ↗</a>
+ </div>
+</div>
+</section>
+</main>
+<footer>Materi 1 · Context-Free Grammar (CFG) · Teori Bahasa Formal & Automata · <b>Muh.muhardi (D121251082)</b></footer>
+</body></html>
